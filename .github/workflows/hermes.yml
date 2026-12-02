@@ -27,10 +27,10 @@ jobs:
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          # The ghcr.io/angwdev/yolks package predates this workflow and doesn't grant this repo's GITHUB_TOKEN
-          # write access, so push with the same token as java.yml.
-          password: ${{ secrets.REGISTRY_TOKEN }}
+          username: ${{ github.actor }}
+          # Needs the ghcr.io/angwdev/yolks package to grant this repository Write in
+          # Package settings -> Manage Actions access.
+          password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v6
         with:
           context: ./hermes
