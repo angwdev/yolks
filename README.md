@@ -21,3 +21,12 @@ Forked from [pterodactyl/yolks](https://github.com/pterodactyl/yolks).
 The auto update images require a custom egg, can be found on [`arima0k/eggs`](https://github.com/arima0k/Pterodactyl-eggs)
 
 Make sure to fix the minecraft version on the `MINECRAFT_VERSION` variable so it won't jump versions automatically, example from 1.18.2 to 1.19.1.
+
+## Hermes Agent
+
+* [`Hermes Agent`](https://github.com/angwdev/yolks/tree/master/hermes)
+  * `ghcr.io/angwdev/yolks:hermes` (amd64, arm64)
+
+Built on top of [`nousresearch/hermes-agent`](https://hub.docker.com/r/nousresearch/hermes-agent), without its s6
+boot: runs as the Wings user with everything Hermes keeps in `/home/container`. Rebuilt every Monday from the
+upstream `latest` tag. Egg: [`angwdev/Pterodactyl-eggs/hermes-agent`](https://github.com/angwdev/Pterodactyl-eggs/tree/main/hermes-agent).
