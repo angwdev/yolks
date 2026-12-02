@@ -56,13 +56,12 @@ if [ -n "${PROVIDER_API_KEY:-}" ]; then
 fi
 
 # --- MMCP as an MCP server (the token stays in the panel; config.yaml only holds ${MMCP_TOKEN}) ---
-if [ -n "${MMCP_URL:-}" ]; then
+# Without a token every connect is a 401, which trips MMCP's per-address lockout: skip until both are set.
+if [ -n "${MMCP_URL:-}" ] && [ -n "${MMCP_TOKEN:-}" ]; then
   set_cfg mcp_servers.mmcp.url '${MMCP_URL}'
-  if [ -n "${MMCP_TOKEN:-}" ]; then
-    set_cfg mcp_servers.mmcp.headers.Authorization 'Bearer ${MMCP_TOKEN}'
-  else
-    LOG "warning: MMCP_URL is set but MMCP_TOKEN is empty"
-  fi
+  set_cfg mcp_servers.mmcp.headers.Authorization 'Bearer ${MMCP_TOKEN}'
+elif [ -n "${MMCP_URL:-}" ]; then
+  LOG "MMCP_URL is set but MMCP_TOKEN is empty: not adding the mmcp MCP server"
 fi
 
 # Config-schema migrations, as the upstream boot runs them.
