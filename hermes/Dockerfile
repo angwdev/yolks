@@ -2,7 +2,7 @@
 #
 # The upstream image boots through s6-overlay as root and drops to its own `hermes` user. Wings runs every
 # server container as its own non-root user with the server's files at /home/container, so this image skips
-# s6 and runs Hermes directly from that folder. Hermes itself is unchanged: /opt/hermes from the upstream image.
+# s6 and runs Hermes directly, with HERMES_HOME=/home/container/.hermes. Hermes itself is unchanged: /opt/hermes from the upstream image.
 
 ARG HERMES_TAG=latest
 FROM nousresearch/hermes-agent:${HERMES_TAG}
@@ -22,12 +22,13 @@ RUN apt-get update \
 
 ENV USER=container \
     HOME=/home/container \
-    HERMES_HOME=/home/container \
+    HERMES_HOME=/home/container/.hermes \
     HERMES_WRITE_SAFE_ROOT=/home/container \
     XDG_RUNTIME_DIR=/tmp/hermes-runtime \
     PATH=/opt/hermes/bin:/opt/hermes/.venv/bin:/home/container/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 COPY --chmod=0755 ./entrypoint.sh /entrypoint.sh
+COPY --chmod=0755 ./console.py /console.py
 
 USER container
 WORKDIR /home/container
